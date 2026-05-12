@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A chat session representing a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who owns the session."
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Creation timestamp in milliseconds."
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Update timestamp in milliseconds."
+        },
+        "messages": {
+          "type": "string",
+          "description": "JSON stringified list of messages."
+        },
+        "isPinned": {
+          "type": "boolean",
+          "description": "Indicates if the history item is pinned"
+        }
+      },
+      "required": ["userId", "id", "title", "createdAt", "updatedAt", "messages"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sessions": {
+      "schema": {
+        "$ref": "#/entities/ChatSession"
+      },
+      "description": "Stores user chat sessions."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+
+    function isValidChatSession(data, expectedUid) {
+      return data.keys().hasAll(['userId', 'id', 'title', 'createdAt', 'updatedAt', 'messages']) &&
+        data.keys().size() >= 6 && data.keys().size() <= 7 &&
+        data.userId == expectedUid &&
+        data.id is string && data.id.size() <= 128 &&
+        data.title is string && data.title.size() <= 1000 &&
+        data.createdAt is number &&
+        data.updatedAt is number &&
+        data.messages is string && data.messages.size() <= 1048576 &&
+        (!data.keys().hasAll(['isPinned']) || data.isPinned is bool);
+    }
+
+    function isUpdateChatSessionAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt', 'messages', 'isPinned']);
+    }
+
+    match /users/{userId}/sessions/{sessionId} {
+      allow read: if isSignedIn() && userId == request.auth.uid;
+      allow create: if isSignedIn() &&
+                       userId == request.auth.uid &&
+                       isValidId(sessionId) &&
+                       isValidChatSession(incoming(), request.auth.uid) &&
+                       incoming().id == sessionId;
+      allow update: if isSignedIn() &&
+                       userId == request.auth.uid &&
+                       isValidChatSession(incoming(), request.auth.uid) &&
+                       isUpdateChatSessionAction() &&
+                       incoming().userId == existing().userId &&
+                       incoming().id == existing().id &&
+                       incoming().createdAt == existing().createdAt;
+      allow delete: if isSignedIn() && userId == request.auth.uid;
+    }
+  }
+}

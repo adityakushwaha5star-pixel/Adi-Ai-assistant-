@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  
+  /* Dynamic Theme Variables */
+  --color-premium-dark: var(--bg-dark, #050505);
+  --color-premium-sidebar: var(--bg-sidebar, #0a0c10);
+  --color-premium-surface: var(--bg-surface, #111827);
+  --color-premium-blue: var(--accent-primary, #3b82f6);
+  --color-premium-accent: var(--accent-secondary, #1e40af);
+  --color-premium-text: var(--text-main, #f9fafb);
+  --color-premium-text-dim: var(--text-dim, #9ca3af);
+  --color-premium-border: var(--border-color, #1f2937);
+
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+  @keyframes gradient-x {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+@layer utilities {
+  .animate-shine {
+    animation: shine 3s linear infinite;
+  }
+  .animate-gradient-x {
+    animation: gradient-x 3s ease infinite;
+    background-size: 200% 200%;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-premium-dark text-premium-text antialiased selection:bg-premium-blue/30;
+    font-family: var(--font-sans);
+  }
+}
+
+.markdown-body pre code {
+  color: inherit;
+}
+
+.markdown-body code {
+  background-color: var(--bg-surface, rgba(17, 24, 39, 0.5));
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  color: var(--color-premium-blue, #3b82f6);
+}
+
+.main-gradient {
+  background: radial-gradient(circle at 50% -20%, var(--bg-surface) 0%, var(--bg-dark) 100%);
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  @apply bg-premium-border rounded-full hover:bg-gray-700;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass-header {
+  @apply bg-premium-dark/40 backdrop-blur-xl border-b border-premium-border;
+}
+
+.adi-ai-credit {
+  background: linear-gradient(to right, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.premium-button {
+  @apply bg-linear-to-br from-premium-accent to-premium-blue text-white shadow-lg shadow-premium-blue/20 hover:opacity-90 transition-all;
+}
+
+.tool-chip {
+  @apply bg-premium-surface border border-premium-border px-3 py-1.5 rounded-lg text-[11px] text-premium-text-dim flex items-center gap-2 cursor-pointer whitespace-nowrap hover:border-premium-blue hover:text-premium-blue transition-all;
+}

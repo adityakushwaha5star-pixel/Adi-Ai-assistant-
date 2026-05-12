@@ -1,0 +1,9 @@
+{
+  "name": "Adi AI Assistant",
+  "description": "A premium AI assistant for students and daily productivity, featuring voice control, OCR image analysis, and expert homework help.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
